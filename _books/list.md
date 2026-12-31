@@ -9,6 +9,7 @@ books:
     categories: science-fiction climate-fiction
     buy_link: https://www.amazon.com/Ministry-Future-Kim-Stanley-Robinson/dp/0316300136
     released: 2020
+    year: 2026
     status: Finished
   - title: A Crack in Creation
     author: Jennifer A. Doudna and Samuel H. Sternberg
@@ -18,6 +19,7 @@ books:
     categories: non-fiction science genetics
     buy_link: https://www.amazon.com/Crack-Creation-Unthinkable-Power-Control/dp/0544716949
     released: 2017
+    year: 2026
     status: Finished
   - title: Chip War
     author: Chris Miller
@@ -26,6 +28,7 @@ books:
     categories: non-fiction technology geopolitics history
     buy_link: https://www.amazon.in/dp/1398504106
     released: 2022
+    year: 2026
     status: Finished
   - title: The Man from the Future
     author: Ananyo Bhattacharya
@@ -34,6 +37,7 @@ books:
     categories: biography science history
     buy_link: https://www.amazon.com/Man-Future-Visionary-Life-Neumann/dp/1324003995
     released: 2022
+    year: 2026
     status: Finished
   - title: Anxious People
     author: Fredrik Backman
@@ -42,6 +46,7 @@ books:
     categories: fiction humor contemporary
     buy_link: https://www.amazon.com/dp/1501160842
     released: 2020
+    year: 2026
     status: Finished
   - title: When the Heavens Went on Sale
     author: Ashlee Vance
@@ -50,6 +55,7 @@ books:
     categories: non-fiction space technology
     buy_link: https://www.amazon.com/When-Heavens-Went-Sale-Geniuses/dp/0062998870
     released: 2023
+    year: 2026
     status: Finished
   - title: Animal Farm
     author: George Orwell
@@ -58,6 +64,7 @@ books:
     categories: fiction classic political-satire
     buy_link: https://www.amazon.com/dp/0451526341
     released: 1945
+    year: 2026
     status: Finished
   - title: The odessa file
     author: Fredrick Forsyth
@@ -66,6 +73,7 @@ books:
     categories:
     buy_link: https://www.amazon.com/dp/0451239393
     released: 2012
+    year: 2026
     status: Finished
   - title: The Big Picture On the Origins of Life, Meaning, and the Universe Itself
     author: Sean Carroll
@@ -74,6 +82,7 @@ books:
     categories: physics philosphy
     buy_link: https://www.amazon.com/dp/1101984252
     released: 2016
+    year: 2026
     status: Reading
   - title: Liar's Poker
     author: Michael Lewis
@@ -82,6 +91,7 @@ books:
     categories: fiction business finance memoir
     buy_link: https://www.amazon.com/dp/039333869X
     released: 1989
+    year: 2026
     status: Finished
   - title: Gene Machine
     author: Venki Ramakrishnan
@@ -90,6 +100,7 @@ books:
     categories: science biology
     buy_link: https://www.amazon.com/dp/1541604490/
     released: 2018
+    year: 2026
     status: Finished
   - title: No Place to Hide
     author: Glenn Greenwald
@@ -98,6 +109,7 @@ books:
     categories: non-fiction politics
     buy_link: https://www.amazon.com/dp/1250062586/
     released: 2014
+    year: 2026
     status: Finished
   - title: The Silk Roads
     author: Peter Frankopan
@@ -106,6 +118,7 @@ books:
     categories: non-fiction history
     buy_link: https://www.amazon.com/dp/1101946326/
     released: 2015
+    year: 2026
     status: Finished
   - title: Phantoms in the brain
     author: V. S. Ramachandran and Sandra Blakeslee
@@ -114,6 +127,7 @@ books:
     categories:
     buy_link: https://www.amazon.com/dp/0688172172/
     released: 1999
+    year: 2026
     status: Reading
   - title: The Midnight Library
     author: Matt Haig
@@ -122,6 +136,7 @@ books:
     categories:
     buy_link: https://www.amazon.com/dp/0525559493/
     released: 2020
+    year: 2026
     status: Finished
   - title: The Da Vinci Code
     author: Dan Brown
@@ -131,6 +146,7 @@ books:
     categories:
     buy_link: https://www.amazon.com/dp/0385504209/
     released: 2003
+    year: 2026
     status: Reading
   - title: DNA
     author: James D. Watson
@@ -140,6 +156,7 @@ books:
     categories:
     buy_link: https://www.amazon.com/dp/0385351186/
     released: 2017
+    year: 2026
     status: Finished
   - title: A mathematician's apology
     author: G. H. Hardy
@@ -149,6 +166,7 @@ books:
     categories:
     buy_link: https://www.amazon.com/dp/8170263751/
     released: 1940
+    year: 2026
     status: Finished
   - title: Smoke and Ashes
     author: Amitav Ghosh
@@ -158,13 +176,56 @@ books:
     categories:
     buy_link: https://www.amazon.com/dp/1529349257/
     released: 2024
+    year: 2026
     status: Reading
-  - title: The prodigal tongue
-    author: M. Lynne Murphy
-    cover: assets/img/book_covers/the_prodigal_tongue.jpg
-    isbn: 9780143131106
+  - title: The Answer Is No
+    author: Fredrik Backman and Elizabeth DeNoma
+    cover: assets/img/book_covers/the_answer_is_no.jpg
+    olid: OL60667487M
+    isbn: 1662526520
     categories:
-    buy_link: https://www.amazon.com/dp/0143131109/
-    released: 2018
+    buy_link: https://www.amazon.com/dp/1662526520/
+    released: 2024
+    year: 2026
+    status: Finished
+  - title: The Last Devil to Die
+    author: Richard Osman
+    cover: assets/img/book_covers/last_devil_to_die.jpg
+    olid: OL46215267M
+    isbn: 9780593299425
+    categories:
+    buy_link: https://www.amazon.com/dp/0593299426/
+    released: 2023
+    year: 2026
+    status: Finished
+  - title: The Impossible Fortune
+    author: Richard Osman
+    cover: assets/img/book_covers/the_impossible_fortune.jpg
+    olid: OL60529470M
+    isbn: 9780241743980
+    categories:
+    buy_link: https://www.amazon.com/dp/0241743982/
+    released: 2025
+    year: 2026
+    status: Finished
+  - title: Genius
+    author: James Gleick
+    cover: assets/img/book_covers/genius.jpg
+    olid: OL1705271M
+    isbn: 679408363
+    categories:
+    buy_link: https://www.amazon.com/dp/0679408363/
+    released: 1992
+    year: 2026
+    status: Reading
+  - title: Culpability
+    author: Bruce Holsinger
+    cover: assets/img/book_covers/culpability.jpg
+    olid: OL59605417M
+    isbn: 9781787706057
+    categories:
+    buy_link: https://www.amazon.com/dp/1787706052/
+    released: 2025
+    year: 2026
     status: Reading
 ---

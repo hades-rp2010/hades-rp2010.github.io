@@ -1,0 +1,32 @@
+- company: Amazon Appstore
+  url: https://developer.amazon.com/
+  logo: assets/img/experience/amazon.png
+  roles:
+    - title: Software Developer
+      dates: July 2023 – August 2026
+      description: Devices and Services Organization
+
+- company: TCS Research
+  url: https://www.tcs.com/research-and-innovation
+  logo: assets/img/experience/tcs.png
+  roles:
+    - title: Research Intern
+      dates: 2022
+      advisors: Ramya Hebbalaguppe, Dr. Tirtharaj Dash, Dr. Ashwin Srinivasan
+      description: Confidence calibration of neural networks (WACV 2023 Spotlight)
+
+- company: APPCAIR
+  url: https://www.appcair.bits-pilani.ac.in/
+  logo: assets/img/experience/appcair.png
+  roles:
+    - title: Undergraduate Researcher
+      dates: 2021 – 2022
+      description: Industrial research on system fault detection & interpretability
+
+- company: Maritime Research Centre (MRC)
+  url: https://www.maritimeresearchcenter.com/
+  logo: assets/img/experience/mrc.png
+  roles:
+    - title: Research Fellow
+      dates: 2021
+      description: Underwater acoustic propagation in tropical littoral waters using ML

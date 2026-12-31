@@ -6,57 +6,172 @@ layout: page
 {% assign book_doc = site.books | where_exp: 'item', 'item.books' | first %}
 {% assign collection = book_doc.books %}
 {% if collection and collection.size > 0 %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for item in collection %}
-      {% assign current_year = item.finished | date: '%Y' %}
-      {% if current_year != year %}
-        {% unless forloop.first %}
-          </div>
-          <hr>
-        {% endunless %}
-        <div class="col-12 w-100">
-          <h2 id="y{{ current_year }}">{{ current_year }}</h2>
-        </div>
-        <div class="row row-cols-1 row-cols-md-3 w-100">
-          {% assign year = current_year %}
-      {% endif %}
+  <style>
+    .bookshelf-year-group {
+      margin: 1.25rem 0;
+      border-bottom: 1px solid var(--global-divider-color);
+    }
 
-      <div class="col mb-4 text-center">
-        {% if item.buy_link %}
-          <a href="{{ item.buy_link }}" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
-        {% endif %}
-        <figure class="cover" style="{% if item.buy_link %}cursor: pointer;{% endif %}">
-          {% if item.cover %}
-            <img alt="{{ item.title }} cover" src="{{ item.cover | relative_url }}" style="height:200px; width: auto; object-fit: contain;">
-          {% elsif item.olid %}
-            <img
-              alt="{{ item.title }} cover"
-              src="http://covers.openlibrary.org/b/olid/{{ item.olid }}-L.jpg?default=false"
-              style="height:200px; width: auto; object-fit: contain;"
-            >
-          {% elsif item.isbn %}
-            <img
-              alt="{{ item.title }} cover"
-              src="http://covers.openlibrary.org/b/isbn/{{ item.isbn }}-L.jpg?default=false"
-              style="height:200px; width: auto; object-fit: contain;"
-            >
+    .bookshelf-year-group > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.25rem;
+      user-select: none;
+      transition: color 0.15s ease;
+    }
+
+    .bookshelf-year-group > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .bookshelf-year-group > summary:hover .bookshelf-year-title {
+      color: var(--global-theme-color);
+    }
+
+    .bookshelf-year-chevron {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--global-text-color-light);
+      transition:
+        transform 0.2s ease,
+        color 0.15s ease;
+    }
+
+    .bookshelf-year-group[open] > summary .bookshelf-year-chevron {
+      transform: rotate(90deg);
+      color: var(--global-theme-color);
+    }
+
+    .bookshelf-year-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--global-text-color);
+      transition: color 0.15s ease;
+    }
+
+    .bookshelf-year-count {
+      margin-left: auto;
+      font-size: 0.85rem;
+      color: var(--global-text-color-light);
+    }
+
+    .bookshelf-year-content {
+      padding-top: 1rem;
+    }
+  </style>
+
+  {% assign years_list = '' %}
+  {% assign has_undated = false %}
+  {% for item in collection %}
+    {% assign raw_year = item.year | default: item.finished %}
+    {% assign book_year = raw_year | append: '' | strip | slice: 0, 4 %}
+    {% if book_year != '' %}
+      {% assign years_list = years_list | append: book_year | append: ',' %}
+    {% else %}
+      {% assign has_undated = true %}
+    {% endif %}
+  {% endfor %}
+
+  {% assign years = years_list | split: ',' | uniq | sort | reverse %}
+  {% assign groups_list = years | join: ',' %}
+  {% if has_undated %}
+    {% if groups_list != '' %}
+      {% assign groups_list = groups_list | append: ',__undated__' %}
+    {% else %}
+      {% assign groups_list = '__undated__' %}
+    {% endif %}
+  {% endif %}
+  {% assign all_groups = groups_list | split: ',' %}
+
+  {% for group in all_groups %}
+    {% if group != '' %}
+      {% assign group_count = 0 %}
+      {% for item in collection %}
+        {% assign raw_year = item.year | default: item.finished %}
+        {% assign book_year = raw_year | append: '' | strip | slice: 0, 4 %}
+        {% if group == '__undated__' %}
+          {% if book_year == '' %}
+            {% assign group_count = group_count | plus: 1 %}
           {% endif %}
+        {% elsif book_year == group %}
+          {% assign group_count = group_count | plus: 1 %}
+        {% endif %}
+      {% endfor %}
 
-          <figcaption style="text-align: center; margin-top: 10px;">
-            <strong>{{ item.title }}</strong><br>
-            by {{ item.author }}
-            {% if item.status %}
-              <br>
-              {% assign statuses = 'abandoned,finished,interested,paused,queued,reading,reread' | split: ',' %}
-              {% assign status = item.status | downcase | strip %}
-              <span class="badge {% if status == 'finished' %}badge-success{% elsif status == 'reading' %}badge-warning{% else %}badge-secondary{% endif %}">
-                {{- item.status -}}
-              </span>
+      <details
+        class="bookshelf-year-group"
+        {% if forloop.first %}
+          open
+        {% endif %}
+      >
+        <summary>
+          <i class="fa-solid fa-chevron-right bookshelf-year-chevron" aria-hidden="true"></i>
+          {% if group == '__undated__' %}
+            <h2 class="bookshelf-year-title" id="y-unlisted">Unlisted</h2>
+          {% else %}
+            <h2 class="bookshelf-year-title" id="y{{ group }}">{{ group }}</h2>
+          {% endif %}
+          <span class="bookshelf-year-count">
+            {{- group_count }}
+            {% if group_count == 1 %}book{% else %}books{% endif -%}
+          </span>
+        </summary>
+
+        <div class="row row-cols-1 row-cols-md-3 bookshelf-year-content">
+          {% for item in collection %}
+            {% assign raw_year = item.year | default: item.finished %}
+            {% assign book_year = raw_year | append: '' | strip | slice: 0, 4 %}
+            {% assign in_group = false %}
+            {% if group == '__undated__' and book_year == '' %}
+              {% assign in_group = true %}
+            {% elsif book_year == group %}
+              {% assign in_group = true %}
             {% endif %}
-          </figcaption>
-        </figure>
-        {% if item.buy_link %}</a>{% endif %}
-      </div>
-    {% endfor %}
-  </div>
+
+            {% if in_group %}
+              <div class="col mb-4 text-center">
+                {% if item.buy_link %}
+                  <a href="{{ item.buy_link }}" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+                {% endif %}
+                <figure class="cover" style="{% if item.buy_link %}cursor: pointer;{% endif %}">
+                  {% if item.cover %}
+                    <img alt="{{ item.title }} cover" src="{{ item.cover | relative_url }}" style="height:200px; width: auto; object-fit: contain;">
+                  {% elsif item.olid %}
+                    <img
+                      alt="{{ item.title }} cover"
+                      src="http://covers.openlibrary.org/b/olid/{{ item.olid }}-L.jpg?default=false"
+                      style="height:200px; width: auto; object-fit: contain;"
+                    >
+                  {% elsif item.isbn %}
+                    <img
+                      alt="{{ item.title }} cover"
+                      src="http://covers.openlibrary.org/b/isbn/{{ item.isbn }}-L.jpg?default=false"
+                      style="height:200px; width: auto; object-fit: contain;"
+                    >
+                  {% endif %}
+
+                  <figcaption style="text-align: center; margin-top: 10px;">
+                    <strong>{{ item.title }}</strong><br>
+                    by {{ item.author }}
+                    {% if item.status %}
+                      <br>
+                      {% assign status = item.status | downcase | strip %}
+                      <span class="badge {% if status == 'finished' %}badge-success{% elsif status == 'reading' %}badge-warning{% else %}badge-secondary{% endif %}">
+                        {{- item.status -}}
+                      </span>
+                    {% endif %}
+                  </figcaption>
+                </figure>
+                {% if item.buy_link %}</a>{% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </details>
+    {% endif %}
+  {% endfor %}
 {% endif %}

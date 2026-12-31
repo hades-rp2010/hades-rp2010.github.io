@@ -11,6 +11,7 @@ profile:
   more_info: >
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
+experience: true # includes experience section
 social: true # includes social icons at the bottom of the page
 
 announcements:
@@ -19,14 +20,8 @@ announcements:
   limit: 5 # leave blank to include all the news in the `_news` folder
 ---
 
-I am a Software Developer at Amazon Appstore under the Devices and Services organization of the company. My team works on (and maintains) the Developer Experience pipeline, which is a collection of microservices that power ingestion of apps submitted on [developer.amazon.com](https://developer.amazon.com/), the app approval process orchestration, and push app metadata and binaries to the FireTV catalog. Our team also handles the distribution of binaries to FireTV devices, where we use a combination of business rules and technical compatibility evaluations to provide binaries to devices based on the software and hardware capabilities of the requesting customer device.
+I am a postgraduate student at the University of Edinburgh, UK, pursuing an MSc. in Artificial Intelligence. I am actively looking for PhD opportunities in the Fall of 2027 post completion of my MSc. My research interests lie in .... For a more descriptive account of my interests, please see my dedicated [research](/research) page.
 
-Prior to joining Amazon, I completed my undergraduate at [BITS Pilani, Goa Campus, India](https://www.bits-pilani.ac.in/goa/) with a Bachelor of Engineering (B.E.) (Hons.) in Electrical and Communications Engineering with a Minor in Physics.
+Most recently, I was a Software Development Engineer at FireTV, Appstore And Ads, under the Devices and Services organization of Amazon.
 
-I had the privilige of working with [Ramya Hebbalaguppe](https://rhebbalaguppe.github.io/), [Dr. Tirtharaj Dash](https://tirtharajdash.github.io/), [Dr. Ashwin Srinivasan](https://www.bits-pilani.ac.in/goa/ashwin-srinivasan/), and other researchers from TCS Research Labs during my final year of undergraduate studies. Our group worked on Confidence calibration of neural networks. Confidence calibration implies the predicted probabilities of the model are representative of the true likelihood. Our group was specifically interested in calibration techniques that maximise the number of high confidence in-distribution samples, while not sacrificing IND accuracy and OOD detection performance. Our research here was published at WACV 2023 as a [spotlight paper](https://openaccess.thecvf.com/content/WACV2023/html/Patra_Calibrating_Deep_Neural_Networks_Using_Explicit_Regularisation_and_Dynamic_Data_WACV_2023_paper.html).
-
-Prior to this, I had interned at TCS Research, where our group worked on explainable methods for Deep Learning. My research here looked at methods to explain the predictions of Deep Learning models using rule based expert systems combined with Deep Neural Networks on the medical imaging problem of Arrhythmia detection. Before this, I had also worked as a Research Fellow at [Maritime Research Centre, Pune](http://mrc.foundationforuda.in/). Here, I was exploring methods to model underwater acoustic propagation in the tropical littoral waters in the Indian Ocean Region using Machine Learning methods.
-
-I was also associated with the [Anuradha and Prashanth Palakurthi Centre for Artificial Intelligence Research (APPCAIR)](https://www.appcair.bits-pilani.ac.in/) in the final years of my undergraduate studies. APPCAIR offered me oppurtunities to work on industrial research projects. I had initially worked on Paper-web break detection (system fault detection) and interpretability of trained neural networks in the domain. APPCAIR helped me secure internships at TCS Research Labs, and the WACV publication was an outcome of the collaboration with APPCAIR.
-
-View: <a href="/assets/pdf/rishabh_cv2025.pdf" target="_blank"><b>Curriculum Vitae</b></a>
+I completed my undergraduate studies at [BITS Pilani, Goa Campus](https://www.bits-pilani.ac.in/goa/) with a Bachelor of Engineering (Hons.) in Electrical and Communications Engineering with a Minor in Physic, where I worked with [Dr. Ashwin Srinivasan](bits-pilani.ac.in/goa/ashwin/profile), [Dr. Tirtharaj Dash](https://tirtharajdash.github.io/), and [Dr. Ramya Hebbalaguppe](https://rhebbalaguppe.github.io/) at APPCAIR working on confidence calibration of neural networks using explicit regularization during training. I also spent a summer interning at TCS Research with [Dr. Gautam Shroff](https://scholar.google.co.in/citations?user=f70Rc2wAAAAJ&hl=en) and [Dr. Lovekesh Vig](https://scholar.google.com/citations?user=M5MIeROF8JYC&hl=en) working on neurosymbolic approaches to explainability in deep neural networks for arrhythmia detection.
