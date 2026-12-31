@@ -20,7 +20,7 @@ announcements:
   limit: 5 # leave blank to include all the news in the `_news` folder
 ---
 
-I am a postgraduate student at the University of Edinburgh, UK, pursuing an MSc. in Artificial Intelligence. I am actively looking for PhD opportunities in the Fall of 2027 post completion of my MSc. My research interests lie in .... For a more descriptive account of my interests, please see my dedicated [research](/research) page.
+I am a postgraduate student at the University of Edinburgh, UK, pursuing an MSc. in Artificial Intelligence. I am actively looking for PhD opportunities in the Fall of 2027 post completion of my MSc. My research interests lie in trustworthy AI. I am specificallu interested in methods that make current deep neural networks (including LLMs) more trustworthy and reliable for downstream decision making. For a more descriptive account of my interests, please see my dedicated [interests](/interests) page (which unfortunately is still under construction).
 
 Most recently, I was a Software Development Engineer at FireTV, Appstore And Ads, under the Devices and Services organization of Amazon.
 
