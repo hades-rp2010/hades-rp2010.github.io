@@ -1,0 +1,54 @@
+<div class="experience mt-4">
+  {% for item in site.data.experience %}
+    <div class="row align-items-center mb-4">
+      <div class="col-3 col-md-2 text-center">
+        {% if item.logo %}
+          {% if item.url %}
+            <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+              <img
+                src="{{ item.logo | relative_url }}"
+                alt="{{ item.company }}"
+                class="img-fluid"
+                style="max-height: 60px; max-width: 100%; object-fit: contain;"
+                onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fa-solid fa-building-columns fa-2x text-muted\'></i>';"
+              >
+            </a>
+          {% else %}
+            <img
+              src="{{ item.logo | relative_url }}"
+              alt="{{ item.company }}"
+              class="img-fluid"
+              style="max-height: 60px; max-width: 100%; object-fit: contain;"
+              onerror="this.onerror=null; this.outerHTML='<i class=\'fa-solid fa-building-columns fa-2x text-muted\'></i>';"
+            >
+          {% endif %}
+        {% else %}
+          <i class="fa-solid fa-building-columns fa-2x text-muted"></i>
+        {% endif %}
+      </div>
+      <div class="col-9 col-md-10">
+        {% for role in item.roles %}
+          <div class="{% unless forloop.first %}mt-2 pt-2 border-top{% endunless %}">
+            <span style="color: var(--global-theme-color); font-weight: 600; font-size: 0.95rem;">{{ role.dates }}</span><br>
+            <strong style="font-size: 1.05rem;">{{ role.title }}</strong><br>
+            {% if item.url %}
+              <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" style="font-weight: 500;">{{ item.company }}</a>
+            {% else %}
+              <span style="font-weight: 500;">{{ item.company }}</span>
+            {% endif %}
+            {% if role.advisors %}
+              <br>
+              <small class="text-muted"
+                >Advisor: <b>{{ role.advisors }}</b></small
+              >
+            {% endif %}
+            {% if role.description %}
+              <br>
+              <small class="text-muted">{{ role.description }}</small>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
