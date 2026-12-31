@@ -30,13 +30,6 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/books/";
           },
-        },{id: "nav-papershelf",
-          title: "papershelf",
-          description: "Papers I am reading or finding interesting.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/papershelf/";
-          },
         },{id: "books-book-list",
           title: 'Book List',
           description: "",
@@ -131,7 +124,7 @@ ninja.data = [{
         title: 'CV',
         section: 'Socials',
         handler: () => {
-          window.open("/assets/pdf/rishabh_cv2025.pdf", "_blank");
+          window.open("/assets/pdf/Rishabh_s_CV_Dec26.pdf", "_blank");
         },
       },{
       id: 'light-theme',
